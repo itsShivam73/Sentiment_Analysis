@@ -1,0 +1,30 @@
+# =============================================================
+#  Requirements — Sentiment Analysis Project
+# =============================================================
+
+# FastAPI — Web framework for building the API
+fastapi==0.110.0
+
+# Uvicorn — ASGI server to run FastAPI
+uvicorn==0.27.1
+
+# Streamlit — Frontend UI framework
+streamlit==1.32.0
+
+# Requests — HTTP client for Streamlit to call FastAPI
+requests==2.31.0
+
+# HuggingFace Transformers — BERT model & tokenizer
+transformers==4.51.0
+
+# PEFT — For loading LoRA adapter
+peft==0.18.1
+
+# PyTorch — Deep learning framework
+torch==2.2.1
+
+# Pydantic — Request/response validation in FastAPI
+pydantic==2.6.3
+
+# Numpy — Numerical operations
+numpy==1.26.4

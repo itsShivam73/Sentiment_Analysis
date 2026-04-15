@@ -1,0 +1,50 @@
+# =============================================================
+#  Docker Compose — Sentiment Analysis Project
+# =============================================================
+#  Manages running both FastAPI & Streamlit together
+#
+#  Start : docker-compose up --build
+#  Stop  : docker-compose down
+# =============================================================
+
+version: '3.8'
+
+services:
+
+  # ── Main Application Service ──────────────────────────────
+  sentiment-app:
+
+    # Build from Dockerfile in current directory
+    build: .
+
+    # Container name for easy identification
+    container_name: sentiment-analysis
+
+    # Port mapping: host_port:container_port
+    # Left  = your machine port
+    # Right = container port
+    ports:
+      - "8000:8000"    # FastAPI  → http://localhost:8000
+      - "8501:8501"    # Streamlit → http://localhost:8501
+
+    # Mount local models/ folder into container
+    # This means you don't need to rebuild image when model changes
+    # Left  = path on your machine
+    # Right = path inside container
+    volumes:
+      - ./models:/app/models
+
+    # Restart container automatically if it crashes
+    restart: unless-stopped
+
+    # Environment variables passed to container
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TRANSFORMERS_VERBOSITY=error
+
+    # Health check — verifies API is running
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

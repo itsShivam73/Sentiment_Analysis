@@ -1,0 +1,89 @@
+# =============================================================
+#  .gitignore — Sentiment Analysis Project
+# =============================================================
+
+
+# ── Virtual Environment ───────────────────────────────────────
+# Never push venv to GitHub — too large & machine specific
+venv/
+env/
+.env/
+.venv/
+
+
+# ── Python Cache ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+
+# ── Model Files ───────────────────────────────────────────────
+# Models are too large for GitHub (use Kaggle/HuggingFace instead)
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+
+# ── HuggingFace Cache ─────────────────────────────────────────
+hf_cache/
+.cache/
+
+
+# ── Environment Variables ─────────────────────────────────────
+# Never push API keys or secrets
+.env
+*.env
+secrets.json
+
+
+# ── Jupyter Notebook Checkpoints ─────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+
+# ── Data Files ────────────────────────────────────────────────
+# Raw & processed data — too large for GitHub
+data/
+*.csv
+*.tsv
+*.parquet
+
+
+# ── IDE & Editor ──────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+
+# ── OS Files ──────────────────────────────────────────────────
+.DS_Store           # Mac
+Thumbs.db           # Windows
+desktop.ini         # Windows
+
+
+# ── Docker ────────────────────────────────────────────────────
+# Don't ignore Dockerfile — it should be on GitHub
+# Only ignore build artifacts
+.docker/
+
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
+
+
+# ── Distribution & Build ──────────────────────────────────────
+dist/
+build/
+*.egg-info/
+
+
+# ── Testing ───────────────────────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
